@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopNova</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaeded;
+}
+
+/* Navbar */
+.navbar {
+    background: #131921;
+    color: white;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.search {
+    flex: 1;
+}
+
+.search input {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+}
+
+.cart {
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.cart span {
+    background: orange;
+    padding: 4px 8px;
+    border-radius: 50%;
+    margin-left: 5px;
+    color: black;
+    font-weight: bold;
+}
+
+/* Login */
+.login {
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+/* Products */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+button {
+    background: #f0c14b;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background: #ddb347;
+}
+
+/* Login Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.modal input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">ShopNova</div>
+    <div class="search">
+        <input type="text" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+    </div>
+    <div class="login" onclick="openLogin()">Login</div>
+<div class="cart" onclick="location.href='checkout.html'">
+    🛒 Cart <span id="cartCount">0</span>
+</div>
+</div>
+
+<div class="products" id="productList">
+
+    <div class="card" data-name="Gaming Mouse">
+        <img src="https://via.placeholder.com/200">
+        <h3>Gaming Mouse</h3>
+        <div class="price">$25</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="Headphones">
+        <img src="https://via.placeholder.com/200">
+        <h3>Headphones</h3>
+        <div class="price">$60</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="Keyboard">
+        <img src="https://via.placeholder.com/200">
+        <h3>Keyboard</h3>
+        <div class="price">$45</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="Smart Watch">
+        <img src="https://via.placeholder.com/200">
+        <h3>Smart Watch</h3>
+        <div class="price">$80</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h3>Login</h3>
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="closeLogin()">Login</button>
+    </div>
+</div>
+
+<script>
+let cart = 0;
+
+function addToCart() {
+    cart++;
+    document.getElementById("cartCount").innerText = cart;
+}
+
+function searchProducts(text) {
+    text = text.toLowerCase();
+    document.querySelectorAll(".card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(text) ? "block" : "none";
+    });
+}
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "block";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+</script><script>
+let cart = localStorage.getItem("cartCount") || 0;
+document.getElementById("cartCount").innerText = cart;
+
+function addToCart() {
+    cart++;
+    document.getElementById("cartCount").innerText = cart;
+    localStorage.setItem("cartCount", cart);
+}
+
+function searchProducts(text) {
+    text = text.toLowerCase();
+    document.querySelectorAll(".card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(text) ? "block" : "none";
+    });
+}
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "block";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>
+
+
+
